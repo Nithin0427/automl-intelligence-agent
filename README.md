@@ -1,245 +1,301 @@
 
-# AutoML Intelligence Agent
+# 🧠 AutoML Intelligence Agent
 
-An autonomous machine learning application powered by
-Gemini AI, Python, Streamlit and Scikit-learn.
+An AI-powered Autonomous Machine Learning Agent built using **Python, Google Gemini, Streamlit, and Scikit-learn**.
 
-The system behaves like an autonomous machine learning
-engineer. It inspects datasets, identifies prediction tasks,
-selects ML algorithms, trains models, evaluates results
-and saves the best-performing model.
+The system acts as an intelligent machine learning engineer that independently analyzes datasets, identifies machine learning tasks, selects suitable algorithms, trains multiple models, evaluates their performance, compares experiments, and saves the best-performing model.
 
-## 1. Project Overview
+## 🚀 Project Overview
 
-AutoML Intelligence Agent is a single-agent system that
-automates machine learning experimentation.
+The AutoML Intelligence Agent simplifies the machine learning workflow by combining Large Language Models (LLMs) with traditional machine learning tools.
 
-Users upload CSV datasets and provide a prediction objective.
+Users can upload a CSV dataset, define their prediction objective, select a target column, and let the Gemini-powered agent handle the machine learning experimentation process.
 
-The Gemini-powered agent independently decides which
-registered Python tools to execute.
+Unlike a conventional AutoML pipeline, the agent uses Gemini function calling to decide which registered Python tools to execute during the workflow.
 
-## 2. Key Features
+## ✨ Key Features
 
-- Automatic dataset inspection
-- Dataset quality analysis
-- Missing value identification
-- Numerical and categorical feature detection
-- Automatic task identification
-- Classification and regression support
-- Autonomous ML algorithm selection
-- Automated model training
-- Model performance evaluation
-- Experiment comparison
-- Best model selection
-- Model serialization using Joblib
-- Downloadable experiment reports
-- Gemini API retry handling
+- **CSV Dataset Upload:** Upload and analyze custom CSV datasets.
+- **Dataset Inspection:** Automatically examines dataset dimensions, columns, and data types.
+- **Data Profiling:** Identifies missing values, duplicate records, numerical statistics, and outliers.
+- **Intelligent Task Detection:** Determines whether the problem is classification or regression.
+- **AI-Powered Decision Making:** Uses Google Gemini to select and execute registered machine learning tools.
+- **Automated Model Training:** Trains multiple machine learning algorithms.
+- **Model Evaluation:** Evaluates models using appropriate performance metrics.
+- **Experiment Comparison:** Compares model performance and identifies the best candidate.
+- **Best Model Selection:** Selects the best-performing model based on the configured evaluation metric.
+- **Model Saving:** Saves the selected trained model.
+- **Experiment Reports:** Generates downloadable JSON experiment reports.
+- **Interactive Dashboard:** Displays execution logs, model metrics, comparisons, and results through Streamlit.
 
-## 3. Technology Stack
+## 🏗️ System Architecture
 
-| Component | Technology |
+```text
+                 User
+                  |
+                  v
+          Streamlit Web Interface
+                  |
+                  v
+             CSV Upload
+                  |
+                  v
+         DatasetWorkspace
+                  |
+                  v
+        Google Gemini AI Agent
+                  |
+          Function Calling
+                  |
+                  v
+          Registered ML Tools
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+    Inspect    Profile    Configure
+    Dataset    Dataset      Task
+       |          |          |
+       +----------+----------+
+                  |
+                  v
+           Model Training
+                  |
+       +----------+----------+
+       |          |          |
+       v          v          v
+    Logistic   Decision   Random
+    Regression  Tree      Forest
+       |          |          |
+       +----------+----------+
+                  |
+                  v
+           Model Evaluation
+                  |
+                  v
+          Compare Experiments
+                  |
+                  v
+          Select Best Model
+                  |
+                  v
+           Save Model & Report
+                  |
+                  v
+          Display Final Results
+```
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
 |---|---|
-| Programming language | Python |
-| Frontend | Streamlit |
-| AI Agent | Gemini API |
-| Agent framework | Custom function-calling loop |
+| Programming Language | Python |
+| Generative AI | Google Gemini API |
+| AI Integration | Google GenAI SDK |
+| Web Framework | Streamlit |
 | Machine Learning | Scikit-learn |
-| Data processing | Pandas, NumPy |
-| Visualization | Plotly |
-| Model storage | Joblib |
-| Configuration | Python-dotenv |
+| Data Processing | Pandas, NumPy |
+| Data Visualization | Plotly |
+| Model Serialization | Joblib |
+| Environment Management | Python Virtual Environment |
+| Version Control | Git and GitHub |
 
-## 4. Architecture
-
-The application uses a single autonomous AI agent.
-
-The agent receives a user objective and selects tools
-according to the current dataset and experiment results.
-
-Execution workflow:
-
-1. User uploads a CSV dataset.
-2. Agent inspects dataset structure.
-3. Agent profiles data quality.
-4. Agent identifies the ML task.
-5. Agent chooses candidate algorithms.
-6. Python tools train the models.
-7. Evaluation tools calculate performance.
-8. Agent compares experiment results.
-9. Agent selects and saves the best model.
-10. Application displays the final report.
-
-## 5. Supported Machine Learning Algorithms
+## 🤖 Machine Learning Algorithms
 
 ### Classification
 
 - Logistic Regression
-- Random Forest Classifier
 - Decision Tree Classifier
+- Random Forest Classifier
 
 ### Regression
 
 - Ridge Regression
-- Random Forest Regressor
 - Decision Tree Regressor
+- Random Forest Regressor
 
-## 6. Evaluation Metrics
+The agent selects algorithms according to the configured machine learning task.
 
-### Classification
+## 📊 Evaluation Metrics
+
+### Classification Metrics
 
 - Accuracy
 - Weighted Precision
 - Weighted Recall
-- Weighted F1-score
+- Weighted F1 Score
 
-### Regression
+### Regression Metrics
 
 - Root Mean Squared Error (RMSE)
 - Mean Absolute Error (MAE)
-- R-squared (R2)
+- R² Score
 
-## 7. Project Structure
+## 📁 Project Structure
 
-automl_intelligence_agent/
+```text
+automl-intelligence-agent/
+│
+├── app.py
+│
+├── automl_agent/
+│   ├── __init__.py
+│   ├── agent.py
+│   ├── data_tools.py
+│   ├── preprocessing.py
+│   ├── model_trainer.py
+│   └── evaluator.py
+│
+├── artifacts/
+│   ├── models/
+│   └── reports/
+│
+├── screenshots/
+│
+├── .env
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
 
-    app.py
-    requirements.txt
-    .env
-    .env.example
-    .gitignore
-    README.md
+## ⚙️ Installation and Setup
 
-    automl_agent/
-        __init__.py
-        agent.py
-        preprocessing.py
-        model_trainer.py
-        evaluator.py
-        data_tools.py
+### 1. Clone the Repository
 
-    artifacts/
-        models/
-        reports/
+```bash
+git clone https://github.com/Nithin0427/automl-intelligence-agent.git
+```
 
-## 8. Installation
+### 2. Navigate to the Project Directory
 
-### Requirements
+```bash
+cd automl-intelligence-agent
+```
 
-- Python 3.10 or newer
-- Gemini API key
-- Internet connection for Gemini API
-- VS Code or another Python IDE
+### 3. Create a Virtual Environment
 
-### Step 1: Clone or download the project
+```bash
+python -m venv .venv
+```
 
-### Step 2: Create virtual environment
+### 4. Activate the Virtual Environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
-    py -3.11 -m venv .venv
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-### Step 3: Activate environment
+### 5. Install Dependencies
 
-    .\.venv\Scripts\Activate.ps1
+```bash
+pip install -r requirements.txt
+```
 
-### Step 4: Install dependencies
+### 6. Configure Gemini API
 
-    pip install -r requirements.txt
+Create a `.env` file in the project root directory.
 
-### Step 5: Configure API key
+Add the following configuration:
 
-Create a .env file in the project root.
+```env
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=your_available_gemini_model
+```
 
-    GEMINI_API_KEY=your_api_key
-    GEMINI_MODEL=your_available_model_id
+Replace the placeholder values with your Gemini API key and an available Gemini model that supports function calling.
 
-Never publish your actual API key.
+Get your API key from:
 
-### Step 6: Run application
+https://aistudio.google.com/apikey
 
-    streamlit run app.py
+**Important:** Never commit your `.env` file or expose your API key publicly.
 
-Open:
+### 7. Run the Application
 
-    http://localhost:8501
+```bash
+streamlit run app.py
+```
 
-## 9. Dataset Selection
+The application will open in your browser, usually at:
 
-The application supports CSV datasets containing
-numerical and categorical features.
+```text
+http://localhost:8501
+```
 
-Recommended datasets:
+## 🔄 Application Workflow
 
-- UCI Student Performance
-- UCI Adult Income
-- UCI Bank Marketing
+1. Upload a CSV dataset.
+2. Preview the uploaded dataset.
+3. Select the target column.
+4. Describe the machine learning objective.
+5. Choose a problem type or allow the agent to determine it.
+6. Select an evaluation metric or allow the agent to decide.
+7. Start the autonomous agent.
+8. Gemini analyzes the dataset and invokes registered Python tools.
+9. The system trains and evaluates multiple candidate models.
+10. The agent compares experiment results.
+11. The best-performing model is saved.
+12. View and download the experiment report and trained model.
 
-Dataset repository:
+## 🧪 Sample Experiment
 
-https://archive.ics.uci.edu/
+The project was tested using a Bank Marketing dataset (`bank.csv`).
 
-## 10. Agent Tools
+**Dataset Information:**
+- Total Records: 4,521
+- Total Features: 17
+- Target Column: `y`
+- Problem Type: Classification
 
-The Gemini agent has access to six registered tools:
+### Model Comparison
 
-1. inspect_dataset
-2. profile_dataset
-3. configure_task
-4. train_model
-5. get_experiment_results
-6. save_best_model
+| Algorithm | Accuracy | Weighted F1 |
+|---|---:|---:|
+| Logistic Regression | 82.32% | 84.77% |
+| Decision Tree | 79.67% | 82.54% |
+| Random Forest | 86.96% | 88.25% |
 
-The agent can choose and sequence these tools
-based on actual tool results.
+**Best Performing Model:** Random Forest
 
-Generated Python code is never executed.
+**Weighted F1 Score:** 0.8825
 
-## 11. Generated Artifacts
+*Note: These are results from one experimental run and test split, not a guarantee of performance on other datasets.*
 
-Trained models are stored in:
+## 🔒 Security and Execution
 
-    artifacts/models/
+- Gemini is responsible for reasoning and selecting registered tools.
+- Machine learning operations are executed by predefined Python functions.
+- The agent does not execute arbitrary Python code generated by the LLM.
+- API credentials are stored in environment variables.
+- Uploaded datasets and generated artifacts should be handled securely.
 
-Experiment reports are stored in:
+## 🔮 Future Enhancements
 
-    artifacts/reports/
+- Hyperparameter optimization.
+- Cross-validation.
+- Confusion matrix and detailed classification reports.
+- ROC-AUC and PR-AUC evaluation.
+- Feature importance and explainable AI.
+- Support for additional machine learning algorithms.
+- Advanced feature engineering.
+- Support for larger datasets.
+- Cloud deployment.
+- Model prediction interface for new datasets.
 
-Models are serialized using Joblib.
+## 🎯 Project Objective
 
-Reports are generated in JSON format.
+The primary objective of this project is to simplify and automate the machine learning lifecycle using Generative AI.
 
-## 12. Future Enhancements
+By combining LLM-based decision-making with deterministic machine learning tools, the system demonstrates how an autonomous AI agent can assist users in performing machine learning experiments with minimal manual intervention.
 
-- Cross-validation
-- Hyperparameter optimization
-- SHAP model explainability
-- Automated data leakage detection
-- Feature selection
-- Model prediction interface
-- Experiment history
-- Advanced data visualization
-- Cloud deployment
-- Model monitoring
+## 👨‍💻 Author
 
-## 13. Limitations
+**Nithin Sai Narayana Vardhineedi**
 
-The current implementation uses a single held-out
-train/test split.
+GitHub: [@Nithin0427](https://github.com/Nithin0427)
 
-Model performance should be validated using
-cross-validation and external datasets before
-production deployment.
+## 📄 License
 
-The system is intended as an educational and
-portfolio demonstration.
-
-## 14. Project Title
-
-AutoML Intelligence Agent:
-An Autonomous AI System for Intelligent Data Analysis,
-Model Selection and Predictive Analytics.
-
-## 15. Author
-
-Developed using Python, Gemini AI and Scikit-learn.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
